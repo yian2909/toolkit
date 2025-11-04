@@ -1,23 +1,37 @@
 @Entry
 @Component
 struct Index {
-  @State message: string = 'Hello World';
+  @State message: string = '@ssy/toolkit_core';
 
   build() {
-    RelativeContainer() {
+    Column() {
       Text(this.message)
-        .id('HelloWorld')
-        .fontSize($r('app.float.page_text_font_size'))
+        .fontSize(32)
         .fontWeight(FontWeight.Bold)
-        .alignRules({
-          center: { anchor: '__container__', align: VerticalAlign.Center },
-          middle: { anchor: '__container__', align: HorizontalAlign.Center }
-        })
+        .margin({ bottom: 20 })
+
+      Text('鸿蒙开发工具集')
+        .fontSize(18)
+        .fontColor('#8E8E93')
+        .margin({ bottom: 40 })
+
+      Button('查看使用示例')
+        .fontSize(17)
+        .width(200)
+        .height(48)
+        .borderRadius(24)
         .onClick(() => {
-          this.message = 'Welcome';
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/ToolkitExamplePage' });
         })
+
+      Text('v0.1.0')
+        .fontSize(14)
+        .fontColor('#C7C7CC')
+        .margin({ top: 30 })
     }
-    .height('100%')
     .width('100%')
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
+    .backgroundColor('#F2F2F7')
   }
 }
